@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font="normal" data-badges="on" data-motion="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Tikip Flash v7.0 — Tools Mobile oleh banzz</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       DESIGN TOKENS & THEMES
+       ================================ */
+    :root {
+      /* Light (Polos / Default) */
+      --bg: #ffffff;
+      --bg-subtle: #f6f6f7;
+      --bg-elevated: #ffffff;
+      --text: #111113;
+      --text-muted: #52525b;
+      --text-subtle: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --accent-text: #ffffff;
+      --accent-soft: #f4f4f5;
+      --badge-new-bg: #18181b;
+      --badge-new-text: #ffffff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --font-scale: 1;
+      --radius: 8px;
+      --radius-sm: 6px;
+      --max-w: 960px;
+      --transition: 150ms ease;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c0c0e;
+      --bg-subtle: #141417;
+      --bg-elevated: #18181b;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-subtle: #71717a;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --accent: #f4f4f5;
+      --accent-hover: #e4e4e7;
+      --accent-text: #09090b;
+      --accent-soft: #27272a;
+      --badge-new-bg: #f4f4f5;
+      --badge-new-text: #09090b;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    html[data-theme="sepia"] {
+      --bg: #f6f1e7;
+      --bg-subtle: #ede6d6;
+      --bg-elevated: #faf6ee;
+      --text: #2c2218;
+      --text-muted: #5c4b3a;
+      --text-subtle: #7d6a57;
+      --border: #d8ccb8;
+      --border-strong: #c4b59d;
+      --accent: #3d2e1e;
+      --accent-hover: #2c2218;
+      --accent-text: #faf6ee;
+      --accent-soft: #e5dccb;
+      --badge-new-bg: #3d2e1e;
+      --badge-new-text: #faf6ee;
+      --danger: #b91c1c;
+      --success: #15803d;
+    }
+
+    html[data-font="normal"] { --font-scale: 1; }
+    html[data-font="medium"] { --font-scale: 1.08; }
+    html[data-font="large"]  { --font-scale: 1.16; }
+
+    html[data-motion="reduce"] * {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    html[data-badges="off"] .badge-new {
+      display: none !important;
+    }
+
+    /* ================================
+       RESET & BASE
+       ================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(15px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================================
+       HEADER / NAVBAR
+       ================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .version-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background-color: var(--danger);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg);
+      line-height: 1;
+    }
+
+    .notif-badge.hidden {
+      display: none;
+    }
+
+    /* ================================
+       HERO SECTION
+       ================================ */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      max-width: 660px;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .meta-item {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .meta-item:last-child {
+      border-right: none;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* ================================
+       SECTIONS COMMON
+       ================================ */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ================================
+       LIVE SEARCH
+       ================================ */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-subtle);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 86px 11px 40px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .search-status {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--text-muted);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* ================================
+       TOOLS GRID
+       ================================ */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tool-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color var(--transition);
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tool-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tool-cat {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      white-space: nowrap;
+    }
+
+    .badge-new {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background-color: var(--badge-new-bg);
+      color: var(--badge-new-text);
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .tool-meta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ================================
+       FAQ & CHANGELOG LIST
+       ================================ */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .doc-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+    }
+
+    .doc-item:last-child {
+      border-bottom: none;
+    }
+
+    .doc-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .doc-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .doc-item-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .doc-item-body {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* ================================
+       DEVELOPER PROFILE
+       ================================ */
+    .dev-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-subtle);
+      padding: 20px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .dev-avatar {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .dev-info h3 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .dev-handle {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dev-info p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .dev-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fact-pill {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background-color: var(--bg);
+      color: var(--text-muted);
+    }
+
+    /* ================================
+       FOOTER
+       ================================ */
+    footer {
+      padding: 28px 0 36px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ================================
+       MODALS / DRAWERS
+       ================================ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+    }
+
+    /* Notification items */
+    .notif-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      background-color: var(--bg);
+    }
+
+    .notif-item.unread {
+      border-left: 3px solid var(--danger);
+    }
+
+    .notif-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .notif-item-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .notif-item-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+    }
+
+    .notif-item-msg {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Settings rows */
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-group:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background-color: var(--border-strong);
+      border-radius: 999px;
+      transition: background-color var(--transition);
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      transition: transform var(--transition);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Download progress */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 120ms linear;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================================
+       RESPONSIVE
+       ================================ */
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .meta-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .meta-item:nth-child(1),
+      .meta-item:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dev-card {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span>You Tikip Flash</span>
+        <span class="version-pill">v7.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#changelog">Changelog & FAQ</a>
+        <a href="#developer">Pembuat</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btnNotif" class="icon-btn" type="button" aria-label="Buka notifikasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notifBadge" class="notif-badge">4</span>
+        </button>
+
+        <button id="btnSettings" class="icon-btn" type="button" aria-label="Buka pengaturan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO & DOWNLOAD -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span>Rilis stabil · Tanpa ketergantungan API eksternal</span>
+        </div>
+
+        <h1>You Tikip Flash — Kumpulan tools mobile serba guna oleh banzz.</h1>
+        <p class="hero-desc">
+          Aplikasi Android mandiri dengan beragam tools praktis untuk kamera, pengolahan media lokal, kustomisasi launcher, hingga utilitas mod dalam satu paket ringan (~9 MB).
+        </p>
+
+        <div class="hero-cta">
+          <a id="btnDownload" class="btn btn-primary" href="https://www.mediafire.com/file/z1u1uj4o7n3lm6a/you+tikip+flash_1+(1).apk/file" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download APK
+          </a>
+          <a href="#changelog" class="btn btn-secondary">Cek Changelog</a>
+        </div>
+
+        <div class="meta-grid" aria-label="Informasi rilis">
+          <div class="meta-item">
+            <span class="meta-label">Versi</span>
+            <span class="meta-value">v7.0</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Nama File</span>
+            <span class="meta-value">you tikip flash_1 (1).apk</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Ukuran</span>
+            <span class="meta-value">~9 MB</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Kompatibilitas</span>
+            <span class="meta-value">Android 10–16</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SEARCH & TOOLS -->
+    <section id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Penelusuran & Daftar Tools</h2>
+            <p class="section-sub">Cari fitur, dokumentasi singkat, FAQ, atau catatan pembaruan secara langsung.</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cari misal: kamera, 3D, enhancer, BUSSID, APK, launcher..." autocomplete="off" />
+          <button id="searchClear" class="search-clear" type="button">Reset</button>
+        </div>
+
+        <div id="searchStatus" class="search-status">Menampilkan 7 tools · 4 catatan pembaruan & FAQ</div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter kategori tools">
+          <button class="filter-btn active" type="button" data-category="Semua">Semua</button>
+          <button class="filter-btn" type="button" data-category="Kamera & Media">Kamera & Media</button>
+          <button class="filter-btn" type="button" data-category="Utilitas">Utilitas</button>
+          <button class="filter-btn" type="button" data-category="Kustomisasi">Kustomisasi</button>
+        </div>
+
+        <div id="toolsGrid" class="tools-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG & FAQ -->
+    <section id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Changelog & FAQ</h2>
+            <p class="section-sub">Catatan rilis v7.0 dan pertanyaan umum seputar You Tikip Flash.</p>
+          </div>
+        </div>
+
+        <div id="docList" class="doc-list"></div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER PROFILE -->
+    <section id="developer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Pembuat Tikip</h2>
+            <p class="section-sub">Dikembangkan secara independen tanpa langganan atau iklan mengganggu.</p>
+          </div>
+        </div>
+
+        <div class="dev-card">
+          <div class="dev-avatar" aria-hidden="true">BZ</div>
+          <div class="dev-info">
+            <h3>banzz</h3>
+            <span class="dev-handle">Muhammad Nashirudin al bani (Bani) · Brebes, Jawa Tengah</span>
+            <p>
+              Fokus pada pengembangan aplikasi mandiri (offline-first / client-side) yang ringan di perangkat Android, cepat dibuka, dan langsung fungsional tanpa bergantung pada server berbayar atau API eksternal.
+            </p>
+            <div class="dev-facts">
+              <span class="fact-pill">Offline-first</span>
+              <span class="fact-pill">Tanpa iklan mengganggu</span>
+              <span class="fact-pill">Tanpa langganan</span>
+              <span class="fact-pill">Ringan (~9 MB)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>You Tikip Flash v7.0 · oleh <strong>banzz</strong></span>
+      <span class="mono">you tikip flash_1 (1).apk · Android 10–16</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: NOTIFIKASI -->
+  <div id="notifModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="notifTitle" class="modal-title">Notifikasi</h3>
+        <button class="icon-btn" type="button" data-close="notifModal" aria-label="Tutup">✕</button>
+      </div>
+      <div id="notifList" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="btnMarkAllRead" class="btn btn-secondary btn-sm" type="button">Tandai sudah dibaca</button>
+        <button class="btn btn-primary btn-sm" type="button" data-close="notifModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN -->
+  <div id="settingsModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settingsTitle" class="modal-title">Pengaturan Web</h3>
+        <button class="icon-btn" type="button" data-close="settingsModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <span class="setting-label">Tema Tampilan</span>
+          <div class="segmented" role="group" aria-label="Pilih tema">
+            <button class="seg-btn" type="button" data-theme-set="light">Terang</button>
+            <button class="seg-btn" type="button" data-theme-set="dark">Gelap</button>
+            <button class="seg-btn" type="button" data-theme-set="sepia">Sepia</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Ukuran Teks</span>
+          <div class="segmented" role="group" aria-label="Pilih ukuran teks">
+            <button class="seg-btn" type="button" data-font-set="normal">Normal</button>
+            <button class="seg-btn" type="button" data-font-set="medium">Sedang</button>
+            <button class="seg-btn" type="button" data-font-set="large">Besar</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="toggle-row">
+            <div>
+              <span class="setting-label">Tampilkan Badge "Baru"</span>
+              <p class="setting-desc">Munculkan label versi pada fitur yang baru diperbarui.</p>
+            </div>
+            <label class="switch">
+              <input id="toggleBadges" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="toggle-row">
+            <div>
+              <span class="setting-label">Mode Hemat Gerak</span>
+              <p class="setting-desc">Kurangi transisi dan animasi di seluruh halaman.</p>
+            </div>
+            <label class="switch">
+              <input id="toggleMotion" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Cache Notifikasi</span>
+          <p class="setting-desc">Kembalikan status notifikasi ke kondisi awal (belum dibaca).</p>
+          <div>
+            <button id="btnClearNotifCache" class="btn btn-secondary btn-sm" type="button">Bersihkan Cache Notifikasi</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnResetSettings" class="btn btn-secondary btn-sm" type="button">Reset ke Default</button>
+        <button class="btn btn-primary btn-sm" type="button" data-close="settingsModal">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================================
+         DATA
+         ================================ */
+      const TOOLS = [
+        {
+          id: "kamera",
+          title: "Kamera & Deteksi Objek",
+          category: "Kamera & Media",
+          isNew: true,
+          desc: "Antarmuka kamera bergaya iOS 27 dengan deteksi objek langsung di perangkat tanpa kirim data ke server.",
+          meta: "Modul: /tools/camera-detect"
+        },
+        {
+          id: "enhancer",
+          title: "4K Photo & Video Enhancer",
+          category: "Kamera & Media",
+          isNew: true,
+          desc: "Penajaman foto dan video secara lokal di HP untuk meningkatkan ketajaman detail tanpa kompresi berlebih.",
+          meta: "Modul: /tools/enhancer-4k"
+        },
+        {
+          id: "photo3d",
+          title: "Photo-to-3D Modeling",
+          category: "Kamera & Media",
+          isNew: true,
+          desc: "Konversi gambar datar menjadi objek 3D dasar yang bisa diputar dan dilihat dari berbagai sudut.",
+          meta: "Modul: /tools/photo-to-3d"
+        },
+        {
+          id: "timpa",
+          title: 'Overlay / "Timpa" Studio',
+          category: "Kustomisasi",
+          isNew: false,
+          desc: "Editor overlay cepat untuk membuat tampilan berita dan chat overlay langsung dari galeri.",
+          meta: "Modul: /tools/timpa-studio"
+        },
+        {
+          id: "browser",
+          title: "In-App Browser & Galeri Media Privat",
+          category: "Utilitas",
+          isNew: false,
+          desc: "Peramban internal ringan yang terhubung dengan galeri media privat lokal di dalam aplikasi.",
+          meta: "Modul: /tools/private-browser"
+        },
+        {
+          id: "launcher",
+          title: "Custom Android Launcher Skins & Two-stage ZIP Config",
+          category: "Kustomisasi",
+          isNew: false,
+          desc: "Pemasangan skin launcher Android dan pengelolaan konfigurasi ZIP dua tahap secara praktis.",
+          meta: "Modul: /tools/launcher-zip"
+        },
+        {
+          id: "bussid",
+          title: "BUSSID Map Mod Bypass & Utilities",
+          category: "Utilitas",
+          isNew: false,
+          desc: "Kumpulan utilitas pendukung untuk pengelolaan dan penyesuaian mod map BUSSID langsung di ponsel.",
+          meta: "Modul: /tools/bussid-utils"
+        }
+      ];
+
+      const DOCS = [
+        {
+          type: "Changelog v7.0",
+          title: "Pembaruan Rilis v7.0 & Tautan Unduhan Resmi",
+          body: "Versi terbaru v7.0 kini hadir dengan ukuran ~9 MB (you tikip flash_1 (1).apk), optimasi Android 10–16, dan tombol Download APK langsung mengarah ke MediaFire resmi."
+        },
+        {
+          type: "FAQ",
+          title: "Apakah You Tikip Flash butuh koneksi internet atau API key?",
+          body: "Tidak. Hampir seluruh tools berjalan lokal (client-side) tanpa API key eksternal maupun langganan."
+        },
+        {
+          type: "FAQ",
+          title: "Bagaimana cara install file you tikip flash_1 (1).apk?",
+          body: "Unduh file APK melalui tombol Download APK (MediaFire), aktifkan izin 'Install dari sumber tidak dikenal' di pengaturan Android, lalu jalankan instalasi."
+        },
+        {
+          type: "Changelog v7.0",
+          title: "Peningkatan Enhancer & Two-stage ZIP Config",
+          body: "Proses penajaman foto lokal lebih cepat di HP spesifikasi menengah dan pembacaan ZIP dua tahap lebih konsisten."
+        }
+      ];
+
+      const INITIAL_NOTIFS = [
+        {
+          id: "n1",
+          title: "Rilis You Tikip Flash v7.0 tersedia",
+          time: "Baru",
+          msg: "Versi v7.0 untuk Android 10–16 sudah siap dengan nama paket you tikip flash_1 (1).apk (~9 MB)."
+        },
+        {
+          id: "n2",
+          title: "Tautan unduhan langsung aktif",
+          time: "Info",
+          msg: "Tombol Download APK sekarang langsung mengarah ke tautan resmi MediaFire tanpa simulasi."
+        },
+        {
+          id: "n3",
+          title: "Perbaikan bug Enhancer & Galeri Privat",
+          time: "Fix",
+          msg: "Perbaikan crash minor saat membuka gambar beresolusi tinggi di perangkat Android 14–16."
+        },
+        {
+          id: "n4",
+          title: "Tips penggunaan hemat ruang",
+          time: "Tips",
+          msg: "Bersihkan hasil cache sementara di dalam aplikasi secara berkala agar penyimpanan tetap lega."
+        }
+      ];
+
+      /* ================================
+         STATE & STORAGE
+         ================================ */
+      const DEFAULT_SETTINGS = {
+        theme: "light",
+        font: "normal",
+        badges: true,
+        motion: false
+      };
+
+      const STORAGE_KEYS = {
+        settings: "ytf_settings_v1",
+        readNotifs: "ytf_read_notifs_v1"
+      };
+
+      let settings = loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+      let readNotifIds = loadJSON(STORAGE_KEYS.readNotifs, []);
+      let activeCategory = "Semua";
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          /* ignore storage errors */
+        }
+      }
+
+      /* ================================
+         DOM REFERENCES
+         ================================ */
+      const root = document.documentElement;
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const searchStatus = document.getElementById("searchStatus");
+      const toolsGrid = document.getElementById("toolsGrid");
+      const docList = document.getElementById("docList");
+      const notifBadge = document.getElementById("notifBadge");
+      const notifList = document.getElementById("notifList");
+      const toastEl = document.getElementById("toast");
+
+      /* ================================
+         TOAST
+         ================================ */
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      /* ================================
+         SETTINGS
+         ================================ */
+      function applySettings() {
+        root.setAttribute("data-theme", settings.theme);
+        root.setAttribute("data-font", settings.font);
+        root.setAttribute("data-badges", settings.badges ? "on" : "off");
+        root.setAttribute("data-motion", settings.motion ? "reduce" : "normal");
+
+        document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.themeSet === settings.theme);
+        });
+        document.querySelectorAll("[data-font-set]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.fontSet === settings.font);
+        });
+        document.getElementById("toggleBadges").checked = !!settings.badges;
+        document.getElementById("toggleMotion").checked = !!settings.motion;
+      }
+
+      function updateSettings(partial) {
+        settings = Object.assign({}, settings, partial);
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
+      }
+
+      /* ================================
+         RENDER TOOLS & DOCS (LIVE SEARCH)
+         ================================ */
+      function renderFiltered() {
+        const query = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle("visible", query.length > 0);
+
+        const filteredTools = TOOLS.filter((t) => {
+          const matchCat = activeCategory === "Semua" || t.category === activeCategory;
+          if (!matchCat) return false;
+          if (!query) return true;
+          return (
+            t.title.toLowerCase().includes(query) ||
+            t.category.toLowerCase().includes(query) ||
+            t.desc.toLowerCase().includes(query) ||
+            t.meta.toLowerCase().includes(query)
+          );
+        });
+
+        const filteredDocs = DOCS.filter((d) => {
+          if (!query) return true;
+          return (
+            d.type.toLowerCase().includes(query) ||
+            d.title.toLowerCase().includes(query) ||
+            d.body.toLowerCase().includes(query)
+          );
+        });
+
+        searchStatus.textContent = query
+          ? `Hasil untuk "${searchInput.value.trim()}": ${filteredTools.length} tools · ${filteredDocs.length} catatan & FAQ`
+          : `Menampilkan ${filteredTools.length} tools · ${filteredDocs.length} catatan pembaruan & FAQ`;
+
+        if (filteredTools.length === 0) {
+          toolsGrid.innerHTML = `<div class="empty-state">Tidak ada tools yang cocok dengan pencarian atau kategori ini.</div>`;
+        } else {
+          toolsGrid.innerHTML = filteredTools
+            .map(
+              (t) => `
+              <article class="tool-card">
+                <div class="tool-top">
+                  <h3 class="tool-title">
+                    ${escapeHTML(t.title)}${t.isNew ? '<span class="badge-new">Baru</span>' : ""}
+                  </h3>
+                  <span class="tool-cat">${escapeHTML(t.category)}</span>
+                </div>
+                <p class="tool-desc">${escapeHTML(t.desc)}</p>
+                <div class="tool-meta">${escapeHTML(t.meta)}</div>
+              </article>
+            `
+            )
+            .join("");
+        }
+
+        if (filteredDocs.length === 0) {
+          docList.innerHTML = `<div class="doc-item"><p class="doc-item-body">Tidak ada catatan atau FAQ yang cocok dengan pencarian.</p></div>`;
+        } else {
+          docList.innerHTML = filteredDocs
+            .map(
+              (d) => `
+              <div class="doc-item">
+                <div class="doc-item-head">
+                  <span class="doc-item-title">${escapeHTML(d.title)}</span>
+                  <span class="doc-item-tag">${escapeHTML(d.type)}</span>
+                </div>
+                <p class="doc-item-body">${escapeHTML(d.body)}</p>
+              </div>
+            `
+            )
+            .join("");
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ================================
+         NOTIFICATIONS
+         ================================ */
+      function renderNotifications() {
+        const unreadCount = INITIAL_NOTIFS.filter((n) => !readNotifIds.includes(n.id)).length;
+        notifBadge.textContent = String(unreadCount);
+        notifBadge.classList.toggle("hidden", unreadCount === 0);
+
+        notifList.innerHTML = INITIAL_NOTIFS.map((n) => {
+          const isUnread = !readNotifIds.includes(n.id);
+          return `
+            <div class="notif-item ${isUnread ? "unread" : ""}">
+              <div class="notif-item-top">
+                <span class="notif-item-title">${escapeHTML(n.title)}</span>
+                <span class="notif-item-time">${escapeHTML(n.time)}</span>
+              </div>
+              <p class="notif-item-msg">${escapeHTML(n.msg)}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* ================================
+         MODAL HELPERS
+         ================================ */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll(".overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) closeModal(overlay.id);
+        });
+      });
+
+      /* ================================
+         EVENT LISTENERS
+         ================================ */
+      searchInput.addEventListener("input", renderFiltered);
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        renderFiltered();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.category;
+          renderFiltered();
+        });
+      });
+
+      document.getElementById("btnNotif").addEventListener("click", () => openModal("notifModal"));
+      document.getElementById("btnSettings").addEventListener("click", () => openModal("settingsModal"));
+      document.getElementById("btnDownload").addEventListener("click", () => {
+        showToast("Membuka tautan unduhan MediaFire...");
+      });
+
+      document.getElementById("btnMarkAllRead").addEventListener("click", () => {
+        readNotifIds = INITIAL_NOTIFS.map((n) => n.id);
+        saveJSON(STORAGE_KEYS.readNotifs, readNotifIds);
+        renderNotifications();
+        showToast("Semua notifikasi ditandai sudah dibaca");
+      });
+
+      document.getElementById("btnClearNotifCache").addEventListener("click", () => {
+        readNotifIds = [];
+        saveJSON(STORAGE_KEYS.readNotifs, readNotifIds);
+        renderNotifications();
+        showToast("Cache notifikasi dibersihkan");
+      });
+
+      document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          updateSettings({ theme: btn.dataset.themeSet });
+          showToast(`Tema diubah ke ${btn.textContent}`);
+        });
+      });
+
+      document.querySelectorAll("[data-font-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          updateSettings({ font: btn.dataset.fontSet });
+          showToast(`Ukuran teks: ${btn.textContent}`);
+        });
+      });
+
+      document.getElementById("toggleBadges").addEventListener("change", (e) => {
+        updateSettings({ badges: e.target.checked });
+      });
+
+      document.getElementById("toggleMotion").addEventListener("change", (e) => {
+        updateSettings({ motion: e.target.checked });
+      });
+
+      document.getElementById("btnResetSettings").addEventListener("click", () => {
+        settings = Object.assign({}, DEFAULT_SETTINGS);
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
+        showToast("Pengaturan dikembalikan ke default");
+      });
+
+      /* ================================
+         INIT
+         ================================ */
+      applySettings();
+      renderNotifications();
+      renderFiltered();
+    })();
+  </script>
+</body>
+</html>
